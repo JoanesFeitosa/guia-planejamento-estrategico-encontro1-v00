@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Planejamento 2027 · Antes do 1º encontro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#06314d;--green:#1f9d4a;--mint:#eaf8ee;--bg:#eef4f7;--line:#cfdfe6;--ink:#0a2a3f;--muted:#4a7388;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;color:var(--navy);margin:0;line-height:1.2}
+header{background:var(--navy);color:#fff;padding:32px 20px 28px}
+.wrap{max-width:760px;margin:0 auto}
+header h1{color:#fff;font-size:1.9rem;margin:6px 0 14px}
+header .logo{font-family:Sora,sans-serif;font-weight:700;font-size:1.6rem;letter-spacing:-.5px}
+header ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.95rem}
+header li::before{content:"";display:inline-block;width:12px;height:12px;border:2px solid #3ddc6b;border-radius:3px;margin-right:10px;vertical-align:-1px}
+main{padding:24px 20px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:0 0 16px}
+.card h3{font-size:1.1rem;margin-bottom:4px}
+.where{color:var(--muted);font-size:.88rem;margin:0 0 14px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:.85rem;color:var(--muted);margin:0 0 4px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:#f1f6f8;border:1px solid var(--line);border-radius:8px;padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:3px solid #3ddc6b;outline-offset:1px;background:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.ex{background:var(--mint);border:1px solid #bfe8cb;border-radius:8px;padding:10px 12px;font-size:.9rem}
+.ex b{display:block;color:var(--green);font-size:.78rem;margin-bottom:2px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;font-size:.88rem}
+.cmp div{border-radius:8px;padding:10px 12px}
+.cmp .v{border:1px dashed var(--line);color:var(--muted)}
+.cmp .b{background:var(--mint);border:1px solid #bfe8cb}
+.cmp b{display:block;font-size:.78rem;margin-bottom:2px}
+.cmp .b b{color:var(--green)}.cmp .v b{color:var(--muted)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}
+.tabs button{font:600 .95rem Sora,sans-serif;padding:14px 12px;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;text-align:left}
+.tabs button small{display:block;font:400 .8rem Roboto,sans-serif;color:var(--muted);margin-top:2px}
+.tabs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:#fff}
+.tabs button[aria-pressed=true] small{color:#b9d3e0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.opts label{margin:0;color:var(--ink);font-size:.92rem;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#f1f6f8}
+.opts input{margin-right:6px;accent-color:var(--navy)}
+.priv{background:#fff;border-left:4px solid var(--green);padding:10px 14px;border-radius:0 8px 8px 0;margin-bottom:16px;font-size:.92rem}
+.send{width:100%;font:700 1rem Sora,sans-serif;background:var(--green);color:#fff;border:0;border-radius:10px;padding:16px;cursor:pointer}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:.95rem}
+.msg.ok{background:var(--mint);border:1px solid #bfe8cb}
+.msg.err{background:#fdecec;border:1px solid #f3b5b5;color:#7a1f1f}
+[hidden]{display:none!important}
+@media(max-width:560px){.who,.row,.cmp{grid-template-columns:1fr}header h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">nawa</div>
+  <h1>O que fazer antes do 1º encontro</h1>
+  <ul>
+    <li><b>Parte 1 (~30 min):</b> o sócio que cuida do financeiro preenche os 5 números.</li>
+    <li><b>Parte 2 (~20 min):</b> cada sócio responde sozinho, sem combinar.</li>
+    <li>Estimativa vale. Se não tiver o número, escreva "não sabemos".</li>
+    <li>Travou em algum número? Chame a Nawa e levantamos juntos numa ligação de 20 min.</li>
+  </ul>
+</div></header>
+
+<main><div class="wrap">
+<form id="f" novalidate>
+  <input type="text" name="site" tabindex="-1" autocomplete="off" hidden>
+  <input type="hidden" name="parte" id="parte" value="1">
+
+  <div class="card">
+    <div class="who">
+      <div><label for="empresa">Nome da empresa</label><input type="text" id="empresa" name="empresa" required></div>
+      <div><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" required></div>
+    </div>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Qual parte você vai responder?">
+    <button type="button" data-p="1" aria-pressed="true">Parte 1 · Pela empresa<small>Sócio do financeiro</small></button>
+    <button type="button" data-p="2" aria-pressed="false">Parte 2 · Cada sócio, sozinho<small>6 perguntas</small></button>
+  </div>
+
+  <!-- PARTE 1 -->
+  <section id="p1">
+    <h2 style="margin-bottom:14px">Os 5 números de 2026</h2>
+
+    <div class="card">
+      <h3>1 · Faturamento</h3>
+      <p class="where">Onde achar: soma das notas emitidas ou relatório do contador.</p>
+      <div class="row">
+        <div><label for="fat25">2025 (R$)</label><input type="text" id="fat25" name="fat_2025" inputmode="decimal"></div>
+        <div><label for="fat26">2026, com projeção até dezembro (R$)</label><input type="text" id="fat26" name="fat_2026" inputmode="decimal"></div>
+      </div>
+      <div class="ex"><b>Exemplo</b>2025: R$ 520 mil · 2026: R$ 680 mil</div>
+    </div>
+
+    <div class="card">
+      <h3>2 · Clientes</h3>
+      <p class="where">Onde achar: lista de contratos de 2026. Pode ser de cabeça.</p>
+      <div class="row">
+        <div><label for="ct">Clientes atendidos em 2026</label><input type="text" id="ct" name="clientes_total" inputmode="numeric"></div>
+        <div><label for="cn">Quantos eram novos</label><input type="text" id="cn" name="clientes_novos" inputmode="numeric"></div>
+      </div>
+      <div style="margin-bottom:12px"><label for="top3">% do faturamento dos 3 maiores clientes</label><input type="text" id="top3" name="pct_top3" inputmode="decimal"></div>
+      <div style="margin-bottom:12px"><label for="orig">De onde vieram os novos (indicação, cliente antigo, nós fomos atrás, site/redes, outro)</label><textarea id="orig" name="origem_novos"></textarea></div>
+      <div class="ex"><b>Exemplo</b>17 clientes (12 residenciais, 3 incorporadoras, 2 corporativos), 8 novos · os 3 maiores somam 38% · novos: 4 por indicação de cliente, 2 pelo Instagram, 1 por indicação de corretor, 1 incorporadora parceira</div>
+    </div>
+
+    <div class="card">
+      <h3>3 · Propostas</h3>
+      <p class="where">Onde achar: pasta de propostas ou e-mails enviados. Só a quantidade.</p>
+      <div class="row">
+        <div><label for="pe">Enviadas em 2026</label><input type="text" id="pe" name="propostas_enviadas" inputmode="numeric"></div>
+        <div><label for="pf">Fechadas em 2026</label><input type="text" id="pf" name="propostas_fechadas" inputmode="numeric"></div>
+      </div>
+      <div class="ex"><b>Exemplo</b>36 enviadas · 14 fechadas (6 de clientes atuais, 8 de clientes novos)</div>
+    </div>
+
+    <div class="card">
+      <h3>4 · Quanto sobrou</h3>
+      <p class="where">Depois de pagar todo mundo, inclusive vocês, quanto sobrou no fim do ano, mais ou menos?</p>
+      <div class="opts">
+        <label><input type="radio" name="sobra_faixa" value="menos de 10%">menos de 10%</label>
+        <label><input type="radio" name="sobra_faixa" value="10 a 20%">10 a 20%</label>
+        <label><input type="radio" name="sobra_faixa" value="mais de 20%">mais de 20%</label>
+        <label><input type="radio" name="sobra_faixa" value="não sabemos">não sabemos</label>
+      </div>
+      <div style="margin-bottom:12px"><label for="sv">Valor aproximado (R$), se souber</label><input type="text" id="sv" name="sobra_valor" inputmode="decimal"></div>
+      <div class="ex"><b>Exemplo</b>Uns R$ 110 mil · faixa 10 a 20%</div>
+    </div>
+
+    <div class="card">
+      <h3>5 · Já garantido para 2027</h3>
+      <p class="where">Saldo a faturar em 2027 dos contratos já assinados (projetos em andamento e acompanhamentos de obra contratados), em R$.</p>
+      <div style="margin-bottom:12px"><label for="gv">Valor (R$)</label><input type="text" id="gv" name="garantido_valor" inputmode="decimal"></div>
+      <div style="margin-bottom:12px"><label for="gd">O que compõe esse valor</label><textarea id="gd" name="garantido_detalhe"></textarea></div>
+      <div class="ex"><b>Exemplo</b>R$ 240 mil: 5 projetos residenciais em andamento e 1 área comum de incorporadora contratada</div>
+    </div>
+  </section>
+
+  <!-- PARTE 2 -->
+  <section id="p2" hidden>
+    <h2 style="margin-bottom:10px">6 perguntas, cada sócio sozinho</h2>
+    <div class="priv">Responda sem combinar com o seu sócio. Seja sincero: só a Nawa lê antes do encontro.</div>
+    <div id="qs"></div>
+  </section>
+
+  <button class="send" type="submit" id="btn">Enviar para a Nawa</button>
+  <div id="msg" class="msg" hidden role="status"></div>
+</form>
+</div></main>
+
+<script>
+// 1) Cole aqui a URL do app da Web gerada pelo Apps Script (termina em /exec)
+const SCRIPT_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
+
+const QS = [
+  ["q1","Como você chega ao fim de 2026? Diga em uma palavra e explique por quê.","Vale qualquer sentimento: animado, cansado, preocupado, orgulhoso.","Cansada.","Orgulhosa, mas sobrecarregada. Crescemos, só que toda apresentação de projeto ainda passa por mim e o detalhamento atrasa."],
+  ["q2","Em 2026, o que queremos repetir e o que nos custou caro?","","O ano foi corrido.","Repetir: fechar as áreas comuns com a incorporadora desde o lançamento. Custou caro: alterações sem fim de cliente residencial, que não cobramos."],
+  ["q3","Sobre o time: quem vocês não podem perder e que função faz mais falta hoje?","","Precisamos de mais gente.","Não podemos perder a Camila, que toca o detalhamento e o acompanhamento de obra. Falta alguém no comercial para cuidar do primeiro atendimento."],
+  ["q4","Complete: “Em 2029, queremos ser o escritório que…”","","…é referência em interiores.","…as incorporadoras de alto padrão de Maringá chamam desde o lançamento para assinar as áreas comuns e os decorados."],
+  ["q5","Se 2027 fosse medido por um único número, qual seria, e quanto?","","Crescer e ter mais clientes.","Fechar 2027 com R$ 900 mil de faturamento."],
+  ["q6","O que precisa estar diferente até 31 de março para 2027 ter começado bem?","","Melhorar o atendimento.","Duas incorporadoras novas com proposta de áreas comuns na mesa."]
+];
+document.getElementById("qs").innerHTML = QS.map(([id,t,hint,v,b],i)=>
+  `<div class="card"><h3>${i+1} · ${t}</h3>${hint?`<p class="where">${hint}</p>`:'<div style="height:10px"></div>'}
+   <textarea name="${id}" aria-label="${t}"></textarea>
+   <div class="cmp"><div class="v"><b>Vago</b>“${v}”</div><div class="b"><b>Bom</b>“${b}”</div></div></div>`).join("");
+
+const f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("btn");
+function setParte(p){
+  document.getElementById("parte").value = p;
+  document.getElementById("p1").hidden = p !== "1";
+  document.getElementById("p2").hidden = p !== "2";
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === p));
+}
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => setParte(b.dataset.p));
+const q = new URLSearchParams(location.search);
+if (q.get("parte") === "2") setParte("2");
+if (q.get("empresa")) f.empresa.value = q.get("empresa");
+
+function show(cls, text){ msg.className = "msg " + cls; msg.textContent = text; msg.hidden = false; }
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  msg.hidden = true;
+  if (f.site.value) return; // anti-robô
+  if (!f.empresa.value.trim() || !f.nome.value.trim()) return show("err", "Preencha o nome da empresa e o seu nome antes de enviar.");
+  if (SCRIPT_URL.startsWith("COLE_AQUI")) return show("err", "Formulário ainda sem destino: falta colar a URL do Apps Script no arquivo.");
+  const parte = f.parte.value;
+  const body = new URLSearchParams();
+  const keep = parte === "1" ? document.getElementById("p1") : document.getElementById("p2");
+  body.set("parte", parte); body.set("empresa", f.empresa.value.trim()); body.set("nome", f.nome.value.trim());
+  keep.querySelectorAll("input,textarea").forEach(el => {
+    if (el.type === "radio" && !el.checked) return;
+    if (el.value.trim()) body.set(el.name, el.value.trim());
+  });
+  btn.disabled = true; btn.textContent = "Enviando…";
+  try {
+    await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
+    show("ok", parte === "1"
+      ? "Enviado! A Nawa recebeu os 5 números da empresa. Agora cada sócio responde a Parte 2."
+      : "Enviado! A Nawa recebeu as suas respostas. Só ela lê antes do encontro.");
+    keep.querySelectorAll("input:not([type=radio]),textarea").forEach(el => el.value = "");
+    keep.querySelectorAll("input[type=radio]").forEach(el => el.checked = false);
+  } catch (err) {
+    show("err", "Não conseguimos enviar. Confira a internet e tente de novo. Se persistir, mande as respostas direto para a Nawa.");
+  }
+  btn.disabled = false; btn.textContent = "Enviar para a Nawa";
+});
+</script>
+</body>
+</html>
