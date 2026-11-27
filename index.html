@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Planejamento 2027 · Antes do 1º encontro</title>
+<title>Nawa|PE · 1º encontro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
@@ -257,7 +257,7 @@ function montarArquivo({ parte, empresa, nome, answers, quando }) {
   ].join(" ");
   const data = quando.toLocaleDateString("pt-BR");
   if (!window.jspdf) { // plano B: arquivo de texto
-    const txt = ["Planejamento 2027 · " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
+    const txt = ["Planejamento Estrategico" + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
       .concat(answers.map(([l, v]) => l + "\n" + v + "\n")).join("\n");
     return { base64: null, baixar() {
       const a = document.createElement("a");
@@ -275,7 +275,7 @@ function montarArquivo({ parte, empresa, nome, answers, quando }) {
     });
     y += gap;
   };
-  put("Planejamento 2027 · Antes do 1º encontro", 16, true, [6, 49, 77], 2);
+  put("Nawa|PE · 1º encontro", 16, true, [6, 49, 77], 2);
   put(titulo, 12, false, [31, 157, 74], 4);
   put("Empresa: " + empresa + "   |   Nome: " + nome + "   |   " + data, 10, false, [74, 115, 136], 8);
   answers.forEach(([l, v]) => { put(l, 10, true, [6, 49, 77], 1); put(v, 11, false, [10, 42, 63], 6); });
