@@ -236,28 +236,44 @@ QS.forEach(([id, t], i) => LABELS[id] = (i + 1) + ". " + t);
 const san = s => String(s).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, "...").replace(/[–—]/g, "-");
 let last = null;
 
-function montarArquivo({ parte, empresa, nome, answers, quando }) {
+// Lê a seção preenchida (sem o cabeçalho azul) para desenhar o PDF com o mesmo visual da página
+function lerBlocos(parte) {
+  const sec = document.getElementById("p" + parte);
+  const val = i => i.dataset.unk === "1" ? "não sabemos" : i.value.trim();
+  const campo = d => { const i = d.querySelector("input:not([type=checkbox]),textarea"), l = d.querySelector("label:not(.ns)");
+    return { t: "field", l: l ? l.textContent : "", v: val(i), ta: i.tagName === "TEXTAREA" }; };
+  const txt = el => el.lastChild.textContent.trim();
+  const card = c => [...c.children].map(el => {
+    if (el.tagName === "H3") return { t: "title", x: el.textContent };
+    if (el.classList.contains("where")) return { t: "where", x: el.textContent };
+    if (el.classList.contains("ex")) return { t: "ex", x: txt(el) };
+    if (el.classList.contains("cmp")) return { t: "cmp", v: txt(el.querySelector(".v")), b: txt(el.querySelector(".b")) };
+    if (el.classList.contains("opts")) return { t: "opts", o: [...el.querySelectorAll("label")].map(l => [l.textContent.trim(), l.querySelector("input").checked]) };
+    if (el.classList.contains("row")) return { t: "row", c: [...el.children].map(campo) };
+    if (el.tagName === "TEXTAREA") return { t: "field", l: "", v: val(el), ta: true };
+    if (el.querySelector("input,textarea")) return campo(el);
+  }).filter(Boolean);
+  const priv = sec.querySelector(".priv");
+  return { quem: [{ t: "row", c: [...document.querySelector(".who").children].map(campo) }],
+    h2: sec.querySelector("h2").textContent, priv: priv ? priv.textContent : "",
+    cards: [...sec.querySelectorAll(".card")].map(card) };
+}
+
+function montarArquivo({ parte, empresa, nome, answers, quando, blocos }) {
   quando = quando || new Date();
   const titulo = parte === "1" ? "Parte 1 - Os 5 números de 2026" : "Parte 2 - As 6 perguntas por sócio";
-  // Nome do arquivo: Nawa EMPRESA Planejamento Estratégico Parte N Nome HH MM MÊS DIA
+  // Nome do arquivo: Nawa-EMPRESA_Planejamento_Estratégico_Parte_N_Nome_HH-MM-MÊS-DIA
   const limpa = s => String(s || "").normalize("NFC").replace(/[\\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+  const us = s => limpa(s).replace(/ /g, "_");
   const d2 = n => String(n).padStart(2, "0");
   const pn = limpa((nome || "").trim().split(/\s+/)[0]);
-  const base = [
-    "Nawa",
-    limpa((empresa || "Sem empresa").toLocaleUpperCase("pt-BR")),
-    "Planejamento Estratégico",
-    "Parte",
-    parte,
-    pn.charAt(0).toLocaleUpperCase("pt-BR") + pn.slice(1).toLocaleLowerCase("pt-BR"),
-    d2(quando.getHours()),
-    d2(quando.getMinutes()),
-    d2(quando.getMonth() + 1),
-    d2(quando.getDate())
-  ].join(" ");
-  const data = quando.toLocaleDateString("pt-BR");
-  if (!window.jspdf) { // plano B: arquivo de texto
-    const txt = ["Planejamento Estratégico " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
+  const base = "Nawa-" + us((empresa || "Sem empresa").toLocaleUpperCase("pt-BR"))
+    + "_Planejamento_Estratégico_Parte_" + parte
+    + "_" + (pn.charAt(0).toLocaleUpperCase("pt-BR") + pn.slice(1).toLocaleLowerCase("pt-BR"))
+    + "_" + [d2(quando.getHours()), d2(quando.getMinutes()), d2(quando.getMonth() + 1), d2(quando.getDate())].join("-");
+  const data = quando.toLocaleDateString("pt-BR") + " às " + d2(quando.getHours()) + ":" + d2(quando.getMinutes());
+  if (!window.jspdf || !blocos) { // plano B: arquivo de texto
+    const txt = ["Nawa|PE · " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
       .concat(answers.map(([l, v]) => l + "\n" + v + "\n")).join("\n");
     return { base64: null, baixar() {
       const a = document.createElement("a");
@@ -266,19 +282,60 @@ function montarArquivo({ parte, empresa, nome, answers, quando }) {
     } };
   }
   const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
-  const M = 18, W = 174; let y = 22;
-  const put = (text, size, bold, color, gap) => {
-    doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...color);
-    doc.splitTextToSize(san(text), W).forEach(line => {
-      if (y > 280) { doc.addPage(); y = 22; }
-      doc.text(line, M, y); y += size * 0.5;
-    });
-    y += gap;
+  const PW = 210, PH = 297, X = 14, W = 182, P = 6, TOP = 14, BOT = 283, BR = [255, 255, 255];
+  const C = { navy: [6, 49, 77], green: [31, 157, 74], mint: [234, 248, 238], mintB: [191, 232, 203], bg: [238, 244, 247],
+    line: [207, 223, 230], ink: [10, 42, 63], muted: [74, 115, 136], field: [241, 246, 248] };
+  const fonte = (s, b, c) => { doc.setFont("helvetica", b ? "bold" : "normal"); doc.setFontSize(s); doc.setTextColor(...c); };
+  const lh = s => s * 0.3528 * 1.4;
+  const wrap = (t, w, s, b) => { doc.setFont("helvetica", b ? "bold" : "normal"); doc.setFontSize(s); return doc.splitTextToSize(san(t), w); };
+  const linhas = (ls, x, y, s) => ls.forEach((l, i) => doc.text(l, x, y + lh(s) * (i + 0.8)));
+  const box = (x, y, w, h, f, s, dash) => { doc.setFillColor(...f); doc.setDrawColor(...s); doc.setLineWidth(0.25);
+    doc.setLineDashPattern(dash ? [1, 1] : [], 0); doc.roundedRect(x, y, w, h, 1.6, 1.6, "FD"); doc.setLineDashPattern([], 0); };
+  const nota = (r, t, x, y, w, d, f, s, rc, dash, hf) => {
+    const ls = wrap(t, w - 6, 9), h = hf || 3 + lh(7) + 0.5 + lh(9) * ls.length + 3;
+    if (d) { box(x, y, w, h, f, s, dash); fonte(7, 1, rc); doc.text(r, x + 3, y + 3 + lh(7) * 0.8);
+      fonte(9, 0, dash ? C.muted : C.ink); linhas(ls, x + 3, y + 3 + lh(7) + 0.5, 9); }
+    return h; };
+  const desenha = (b, x, y, w, d) => {
+    if (b.t === "title") { const ls = wrap(b.x, w, 12.5, 1); if (d) { fonte(12.5, 1, C.navy); linhas(ls, x, y, 12.5); } return lh(12.5) * ls.length + 1.5; }
+    if (b.t === "where") { const ls = wrap(b.x, w, 9); if (d) { fonte(9, 0, C.muted); linhas(ls, x, y, 9); } return lh(9) * ls.length + 3; }
+    if (b.t === "field") {
+      const ll = b.l ? wrap(b.l, w, 8.5) : [], hl = ll.length ? lh(8.5) * ll.length + 1 : 0;
+      const vl = wrap(b.v || " ", w - 5, 10), hb = Math.max(b.ta ? 22 : 9.5, lh(10) * vl.length + 5);
+      if (d) { if (ll.length) { fonte(8.5, 0, C.muted); linhas(ll, x, y, 8.5); }
+        box(x, y + hl, w, hb, C.field, C.line); fonte(10, 0, C.ink); linhas(vl, x + 2.5, y + hl + 2.5, 10); }
+      return hl + hb + 3; }
+    if (b.t === "row") { const cw = (w - 4) / 2; return Math.max(...b.c.map((c, i) => desenha(c, x + i * (cw + 4), y, cw, d))); }
+    if (b.t === "opts") { let cx = x, cy = y;
+      b.o.forEach(([t, on]) => { fonte(9, 0, C.ink); const pw = doc.getTextWidth(san(t)) + 8;
+        if (cx + pw > x + w) { cx = x; cy += 9; }
+        if (d) { box(cx, cy, pw, 7, on ? C.navy : C.field, on ? C.navy : C.line); fonte(9, 0, on ? BR : C.ink); doc.text(san(t), cx + 4, cy + 4.7); }
+        cx += pw + 2; });
+      return cy - y + 7 + 3; }
+    if (b.t === "ex") return nota("EXEMPLO", b.x, x, y, w, d, C.mint, C.mintB, C.green, false);
+    if (b.t === "cmp") { const cw = (w - 3) / 2, h = Math.max(nota("", b.v, x, y, cw, false), nota("", b.b, x, y, cw, false));
+      nota("VAGO", b.v, x, y, cw, d, BR, C.line, C.muted, true, h); nota("BOM", b.b, x + cw + 3, y, cw, d, C.mint, C.mintB, C.green, false, h); return h; }
+    return 0;
   };
-  put("Nawa|PE · 1º encontro", 16, true, [6, 49, 77], 2);
-  put(titulo, 12, false, [31, 157, 74], 4);
-  put("Empresa: " + empresa + "   |   Nome: " + nome + "   |   " + data, 10, false, [74, 115, 136], 8);
-  answers.forEach(([l, v]) => { put(l, 10, true, [6, 49, 77], 1); put(v, 11, false, [10, 42, 63], 6); });
+  const fundo = () => { doc.setFillColor(...C.bg); doc.rect(0, 0, PW, PH, "F"); };
+  let y = TOP;
+  const nova = () => { doc.addPage(); fundo(); y = TOP; };
+  const cartao = bs => {
+    const hs = bs.map(b => desenha(b, 0, 0, W - 2 * P, false)), H = hs.reduce((a, c) => a + c, 0) + 2 * P - 2;
+    if (y + H > BOT && y > TOP) nova();
+    box(X, y, W, H, BR, C.line); let cy = y + P;
+    bs.forEach((b, i) => { desenha(b, X + P, cy, W - 2 * P, true); cy += hs[i]; }); y += H + 4;
+  };
+  fundo();
+  cartao(blocos.quem);
+  if (y + 30 > BOT) nova();
+  fonte(15, 1, C.navy); doc.text(san(blocos.h2), X, y + 6); y += 11;
+  if (blocos.priv) { const ls = wrap(blocos.priv, W - 8, 9.5), H = lh(9.5) * ls.length + 5;
+    doc.setFillColor(...BR); doc.rect(X, y, W, H, "F"); doc.setFillColor(...C.green); doc.rect(X, y, 1.2, H, "F");
+    fonte(9.5, 0, C.ink); linhas(ls, X + 4, y + 2.5, 9.5); y += H + 4; }
+  blocos.cards.forEach(cartao);
+  if (y + 8 > PH - 8) nova();
+  fonte(8, 0, C.muted); doc.text("Enviado em " + data, X, y + 3);
   return { nome: base + ".pdf", base64: doc.output("datauristring").split(",")[1], baixar() { doc.save(base + ".pdf"); } };
 }
 function baixarPDF(d) { montarArquivo(d).baixar(); }
@@ -311,7 +368,7 @@ f.addEventListener("submit", async e => {
     if (v) { body.set(el.name, v); answers.push([LABELS[el.name] || el.name, v]); }
   });
   btn.disabled = true; btn.textContent = "Enviando…";
-  last = { parte, empresa: f.empresa.value.trim(), nome: f.nome.value.trim(), answers, quando: new Date() };
+  last = { parte, empresa: f.empresa.value.trim(), nome: f.nome.value.trim(), answers, quando: new Date(), blocos: lerBlocos(parte) };
   let arq = null;
   try { arq = montarArquivo(last); } catch (e2) { console.error(e2); }
   if (arq && arq.base64) { body.set("pdf_nome", arq.nome); body.set("pdf_base64", arq.base64); } // cópia do PDF vai junto para o Drive
