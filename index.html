@@ -179,7 +179,7 @@ dialog p{margin:0 0 18px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // 1) Cole aqui a URL do app da Web gerada pelo Apps Script (termina em /exec)
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL_R8MAJ0UCLiHTM4UHE2AwLxDBR0NkkIEyEvJt5svT129EG_cZwpVJCAb65hldLS32A/exec";
+const SCRIPT_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
 
 const QS = [
   ["q1","Como você chega ao fim de 2026? Diga em uma palavra e explique por quê.","Vale qualquer sentimento: animado, cansado, preocupado, orgulhoso.","Cansada.","Orgulhosa, mas sobrecarregada. Crescemos, só que toda apresentação de projeto ainda passa por mim e o detalhamento atrasa."],
@@ -236,16 +236,34 @@ QS.forEach(([id, t], i) => LABELS[id] = (i + 1) + ". " + t);
 const san = s => String(s).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, "...").replace(/[–—]/g, "-");
 let last = null;
 
-function baixarPDF({ parte, empresa, nome, answers }) {
+function montarArquivo({ parte, empresa, nome, answers, quando }) {
+  quando = quando || new Date();
   const titulo = parte === "1" ? "Parte 1 - Os 5 números de 2026" : "Parte 2 - As 6 perguntas por sócio";
-  const base = "Planejamento-2027-Parte-" + parte + "-" + (empresa || "respostas").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "-");
-  const data = new Date().toLocaleDateString("pt-BR");
+  // Nome do arquivo: Nawa EMPRESA Planejamento Estratégico Parte N Nome HH MM MÊS DIA
+  const limpa = s => String(s || "").normalize("NFC").replace(/[\\\/:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim();
+  const d2 = n => String(n).padStart(2, "0");
+  const pn = limpa((nome || "").trim().split(/\s+/)[0]);
+  const base = [
+    "Nawa",
+    limpa((empresa || "Sem empresa").toLocaleUpperCase("pt-BR")),
+    "Planejamento Estratégico",
+    "Parte",
+    parte,
+    pn.charAt(0).toLocaleUpperCase("pt-BR") + pn.slice(1).toLocaleLowerCase("pt-BR"),
+    d2(quando.getHours()),
+    d2(quando.getMinutes()),
+    d2(quando.getMonth() + 1),
+    d2(quando.getDate())
+  ].join(" ");
+  const data = quando.toLocaleDateString("pt-BR");
   if (!window.jspdf) { // plano B: arquivo de texto
     const txt = ["Planejamento 2027 · " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
       .concat(answers.map(([l, v]) => l + "\n" + v + "\n")).join("\n");
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
-    a.download = base + ".txt"; a.click(); return;
+    return { base64: null, baixar() {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+      a.download = base + ".txt"; a.click();
+    } };
   }
   const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
   const M = 18, W = 174; let y = 22;
@@ -261,8 +279,9 @@ function baixarPDF({ parte, empresa, nome, answers }) {
   put(titulo, 12, false, [31, 157, 74], 4);
   put("Empresa: " + empresa + "   |   Nome: " + nome + "   |   " + data, 10, false, [74, 115, 136], 8);
   answers.forEach(([l, v]) => { put(l, 10, true, [6, 49, 77], 1); put(v, 11, false, [10, 42, 63], 6); });
-  doc.save(base + ".pdf");
+  return { nome: base + ".pdf", base64: doc.output("datauristring").split(",")[1], baixar() { doc.save(base + ".pdf"); } };
 }
+function baixarPDF(d) { montarArquivo(d).baixar(); }
 
 function abrirPopup() {
   document.getElementById("dtxt").textContent = "Seu formulário preenchido foi baixado no seu aparelho. Recomendamos avisar o Paulo pelo WhatsApp que você terminou"
@@ -292,10 +311,13 @@ f.addEventListener("submit", async e => {
     if (v) { body.set(el.name, v); answers.push([LABELS[el.name] || el.name, v]); }
   });
   btn.disabled = true; btn.textContent = "Enviando…";
+  last = { parte, empresa: f.empresa.value.trim(), nome: f.nome.value.trim(), answers, quando: new Date() };
+  let arq = null;
+  try { arq = montarArquivo(last); } catch (e2) { console.error(e2); }
+  if (arq && arq.base64) { body.set("pdf_nome", arq.nome); body.set("pdf_base64", arq.base64); } // cópia do PDF vai junto para o Drive
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-    last = { parte, empresa: f.empresa.value.trim(), nome: f.nome.value.trim(), answers };
-    try { baixarPDF(last); } catch (e2) { console.error(e2); }
+    try { arq ? arq.baixar() : baixarPDF(last); } catch (e3) { console.error(e3); }
     abrirPopup();
     keep.querySelectorAll("input:not([type=radio]):not([type=checkbox]),textarea").forEach(el => el.value = "");
     keep.querySelectorAll("input[type=radio]").forEach(el => el.checked = false);
