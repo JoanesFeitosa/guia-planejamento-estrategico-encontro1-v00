@@ -257,7 +257,7 @@ function montarArquivo({ parte, empresa, nome, answers, quando }) {
   ].join(" ");
   const data = quando.toLocaleDateString("pt-BR");
   if (!window.jspdf) { // plano B: arquivo de texto
-    const txt = ["Planejamento Estrategico" + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
+    const txt = ["Planejamento Estratégico " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
       .concat(answers.map(([l, v]) => l + "\n" + v + "\n")).join("\n");
     return { base64: null, baixar() {
       const a = document.createElement("a");
