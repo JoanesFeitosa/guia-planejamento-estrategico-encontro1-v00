@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Nawa - Planejamento Estratégico · 1º encontro</title>
+<title>Planejamento 2027 · Antes do 1º encontro</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
@@ -51,6 +51,17 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #3ddc6b;outlin
 .msg{margin-top:14px;padding:12px 14px;border-radius:8px;font-size:.95rem}
 .msg.ok{background:var(--mint);border:1px solid #bfe8cb}
 .msg.err{background:#fdecec;border:1px solid #f3b5b5;color:#7a1f1f}
+.ns{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:.82rem;color:var(--muted);cursor:pointer}
+.ns input{accent-color:var(--navy)}
+input:disabled{opacity:.5;cursor:not-allowed}
+dialog{border:0;border-radius:16px;padding:28px 24px;max-width:420px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 20px 60px rgba(6,49,77,.35)}
+dialog::backdrop{background:rgba(6,49,77,.6)}
+dialog h2{font-size:1.35rem;margin-bottom:10px}
+dialog p{margin:0 0 18px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font:700 1rem Sora,sans-serif;border-radius:10px;padding:15px 16px}
+.wa svg{width:24px;height:24px;fill:#fff;flex:none}
+.wa:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.lnk{display:block;width:100%;background:none;border:0;color:var(--muted);font:inherit;font-size:.9rem;text-decoration:underline;padding:12px 0 0;cursor:pointer}
 [hidden]{display:none!important}
 @media(max-width:560px){.who,.row,.cmp{grid-template-columns:1fr}header h1{font-size:1.5rem}}
 </style>
@@ -149,14 +160,26 @@ input:focus,textarea:focus,button:focus-visible{outline:3px solid #3ddc6b;outlin
     <div id="qs"></div>
   </section>
 
-  <button class="send" type="submit" id="btn">Enviar para a Nawa</button>
+  <button class="send" type="submit" id="btn">Enviar para a Nawa e baixar minhas respostas</button>
   <div id="msg" class="msg" hidden role="status"></div>
 </form>
 </div></main>
 
+<dialog id="dlg" aria-labelledby="dtitle">
+  <h2 id="dtitle">Obrigado pelas suas respostas!</h2>
+  <p id="dtxt"></p>
+  <a id="wa" class="wa" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.3-.15-1.263-.465-2.403-1.485-.888-.795-1.484-1.77-1.66-2.07-.174-.3-.019-.465.13-.615.136-.135.301-.345.451-.52.146-.181.194-.301.297-.496.1-.21.049-.375-.025-.524-.075-.15-.672-1.62-.922-2.206-.24-.584-.487-.51-.672-.51-.172-.015-.371-.015-.571-.015-.2 0-.523.074-.797.359-.273.3-1.045 1.02-1.045 2.475s1.07 2.865 1.219 3.075c.149.18 2.095 3.195 5.076 4.483.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.123-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    Clique aqui para informar
+  </a>
+  <button type="button" class="lnk" id="again">Baixar meu formulário de novo</button>
+  <button type="button" class="lnk" id="close">Fechar</button>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 // 1) Cole aqui a URL do app da Web gerada pelo Apps Script (termina em /exec)
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxL_R8MAJ0UCLiHTM4UHE2AwLxDBR0NkkIEyEvJt5svT129EG_cZwpVJCAb65hldLS32A/exec";
+const SCRIPT_URL = "COLE_AQUI_A_URL_DO_APPS_SCRIPT";
 
 const QS = [
   ["q1","Como você chega ao fim de 2026? Diga em uma palavra e explique por quê.","Vale qualquer sentimento: animado, cansado, preocupado, orgulhoso.","Cansada.","Orgulhosa, mas sobrecarregada. Crescemos, só que toda apresentação de projeto ainda passa por mim e o detalhamento atrasa."],
@@ -185,6 +208,72 @@ if (q.get("empresa")) f.empresa.value = q.get("empresa");
 
 function show(cls, text){ msg.className = "msg " + cls; msg.textContent = text; msg.hidden = false; }
 
+const BTN = "Enviar para a Nawa e baixar minhas respostas";
+const WA = "5548936181340"; // Paulo: +55 48 93618-1340
+
+// Campos numéricos: só aceitam números (int = só dígitos; dec = dígitos, ponto e vírgula)
+const NUM = {fat_2025:"dec",fat_2026:"dec",clientes_total:"int",clientes_novos:"int",pct_top3:"dec",
+  propostas_enviadas:"int",propostas_fechadas:"int",sobra_valor:"dec",garantido_valor:"dec"};
+Object.entries(NUM).forEach(([name, kind]) => {
+  const el = f.elements[name], re = kind === "int" ? /\D/g : /[^\d.,]/g;
+  el.inputMode = kind === "int" ? "numeric" : "decimal";
+  el.placeholder = "somente números";
+  el.addEventListener("input", () => { el.value = el.value.replace(re, ""); });
+  const lab = document.createElement("label"); lab.className = "ns";
+  lab.innerHTML = '<input type="checkbox"> não sabemos';
+  const cb = lab.firstChild;
+  cb.addEventListener("change", () => { el.disabled = cb.checked; el.dataset.unk = cb.checked ? "1" : ""; if (cb.checked) el.value = ""; });
+  el.insertAdjacentElement("afterend", lab);
+});
+
+const LABELS = {fat_2025:"Faturamento 2025 (R$)",fat_2026:"Faturamento 2026, com projeção até dezembro (R$)",
+  clientes_total:"Clientes atendidos em 2026",clientes_novos:"Quantos eram novos",pct_top3:"% do faturamento dos 3 maiores clientes",
+  origem_novos:"De onde vieram os novos clientes",propostas_enviadas:"Propostas enviadas em 2026",propostas_fechadas:"Propostas fechadas em 2026",
+  sobra_faixa:"Quanto sobrou no fim do ano (faixa)",sobra_valor:"Quanto sobrou (valor aproximado, R$)",
+  garantido_valor:"Já garantido para 2027 (R$)",garantido_detalhe:"O que compõe o valor garantido"};
+QS.forEach(([id, t], i) => LABELS[id] = (i + 1) + ". " + t);
+
+const san = s => String(s).replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, "...").replace(/[–—]/g, "-");
+let last = null;
+
+function baixarPDF({ parte, empresa, nome, answers }) {
+  const titulo = parte === "1" ? "Parte 1 - Os 5 números de 2026" : "Parte 2 - As 6 perguntas por sócio";
+  const base = "Planejamento-2027-Parte-" + parte + "-" + (empresa || "respostas").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w-]+/g, "-");
+  const data = new Date().toLocaleDateString("pt-BR");
+  if (!window.jspdf) { // plano B: arquivo de texto
+    const txt = ["Planejamento 2027 · " + titulo, "Empresa: " + empresa, "Nome: " + nome, "Data: " + data, ""]
+      .concat(answers.map(([l, v]) => l + "\n" + v + "\n")).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain;charset=utf-8" }));
+    a.download = base + ".txt"; a.click(); return;
+  }
+  const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+  const M = 18, W = 174; let y = 22;
+  const put = (text, size, bold, color, gap) => {
+    doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size); doc.setTextColor(...color);
+    doc.splitTextToSize(san(text), W).forEach(line => {
+      if (y > 280) { doc.addPage(); y = 22; }
+      doc.text(line, M, y); y += size * 0.5;
+    });
+    y += gap;
+  };
+  put("Planejamento 2027 · Antes do 1º encontro", 16, true, [6, 49, 77], 2);
+  put(titulo, 12, false, [31, 157, 74], 4);
+  put("Empresa: " + empresa + "   |   Nome: " + nome + "   |   " + data, 10, false, [74, 115, 136], 8);
+  answers.forEach(([l, v]) => { put(l, 10, true, [6, 49, 77], 1); put(v, 11, false, [10, 42, 63], 6); });
+  doc.save(base + ".pdf");
+}
+
+function abrirPopup() {
+  document.getElementById("dtxt").textContent = "Seu formulário preenchido foi baixado no seu aparelho. Recomendamos avisar o Paulo pelo WhatsApp que você terminou"
+    + (last.parte === "1" ? ". Lembre também que cada sócio responde a Parte 2." : ".");
+  document.getElementById("wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(
+    "Fala, Paulo! Acabei de preencher a Parte " + last.parte + " do formulário de preparação para o nosso planejamento estratégico.");
+  document.getElementById("dlg").showModal();
+}
+document.getElementById("again").onclick = () => last && baixarPDF(last);
+document.getElementById("close").onclick = () => document.getElementById("dlg").close();
+
 f.addEventListener("submit", async e => {
   e.preventDefault();
   msg.hidden = true;
@@ -195,22 +284,26 @@ f.addEventListener("submit", async e => {
   const body = new URLSearchParams();
   const keep = parte === "1" ? document.getElementById("p1") : document.getElementById("p2");
   body.set("parte", parte); body.set("empresa", f.empresa.value.trim()); body.set("nome", f.nome.value.trim());
+  const answers = [];
   keep.querySelectorAll("input,textarea").forEach(el => {
+    if (el.type === "checkbox") return;
     if (el.type === "radio" && !el.checked) return;
-    if (el.value.trim()) body.set(el.name, el.value.trim());
+    const v = el.dataset.unk === "1" ? "não sabemos" : el.value.trim();
+    if (v) { body.set(el.name, v); answers.push([LABELS[el.name] || el.name, v]); }
   });
   btn.disabled = true; btn.textContent = "Enviando…";
   try {
     await fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", body });
-    show("ok", parte === "1"
-      ? "Enviado! A Nawa recebeu os 5 números da empresa. Agora cada sócio responde a Parte 2."
-      : "Enviado! A Nawa recebeu as suas respostas. Só ela lê antes do encontro.");
-    keep.querySelectorAll("input:not([type=radio]),textarea").forEach(el => el.value = "");
+    last = { parte, empresa: f.empresa.value.trim(), nome: f.nome.value.trim(), answers };
+    try { baixarPDF(last); } catch (e2) { console.error(e2); }
+    abrirPopup();
+    keep.querySelectorAll("input:not([type=radio]):not([type=checkbox]),textarea").forEach(el => el.value = "");
     keep.querySelectorAll("input[type=radio]").forEach(el => el.checked = false);
+    keep.querySelectorAll(".ns input").forEach(cb => { cb.checked = false; cb.dispatchEvent(new Event("change")); });
   } catch (err) {
     show("err", "Não conseguimos enviar. Confira a internet e tente de novo. Se persistir, mande as respostas direto para a Nawa.");
   }
-  btn.disabled = false; btn.textContent = "Enviar para a Nawa";
+  btn.disabled = false; btn.textContent = BTN;
 });
 </script>
 </body>
